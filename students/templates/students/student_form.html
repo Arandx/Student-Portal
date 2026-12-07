@@ -1,0 +1,100 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information Form</title>
+    <link rel="stylesheet" href="{% static 'student_form.css' %}">
+</head>
+
+<body>
+  <h1>Student Information Form</h1>
+
+  {% if error %}
+    <div class="error">{{ error }}</div>
+  {% endif %}
+
+  <form method="post" action="">
+    {% csrf_token %}
+
+    <div class="field">
+      <label class="block-label" for="student_name">Student Name *</label>
+      <input
+        type="text"
+        id="student_name"
+        name="student_name"
+        value="{{ form_data.student_name|default:'' }}"
+      >
+    </div>
+
+    <div class="field">
+      <label class="block-label" for="student_id">Student ID *</label>
+      <input
+        type="text"
+        id="student_id"
+        name="student_id"
+        value="{{ form_data.student_id|default:'' }}"
+      >
+    </div>
+
+    <div class="field">
+      <label class="block-label" for="major">Major</label>
+      <select id="major" name="major">
+        {% for item in majors %}
+          <option value="{{ item }}" {% if form_data.major == item %}selected{% endif %}>{{ item }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="field">
+      <span class="block-label">Class Standing</span>
+      {% for standing in standings %}
+        <label class="option-row">
+          <input
+            type="radio"
+            name="class_standing"
+            value="{{ standing }}"
+            {% if form_data.class_standing == standing %}checked{% endif %}
+          >
+          {{ standing }}
+        </label>
+      {% endfor %}
+    </div>
+
+    <div class="field">
+      <span class="block-label">Programming Languages Known</span>
+      {% for lang in languages %}
+        <label class="option-row">
+          <input
+            type="checkbox"
+            name="languages"
+            value="{{ lang }}"
+            {% if lang in form_data.languages %}checked{% endif %}
+          >
+          {{ lang }}
+        </label>
+      {% endfor %}
+    </div>
+
+    <div class="field">
+      <label class="block-label" for="grad_year">Expected Graduation Year</label>
+      <input
+        type="number"
+        id="grad_year"
+        name="grad_year"
+        min="2020"
+        max="2040"
+        value="{{ form_data.grad_year|default:'2028' }}"
+      >
+    </div>
+
+    <div class="field">
+      <label class="block-label" for="comments">Comments</label>
+      <textarea id="comments" name="comments" rows="4">{{ form_data.comments|default:'' }}</textarea>
+    </div>
+
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>

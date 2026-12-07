@@ -1,0 +1,50 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 640px;
+    margin: 40px auto;
+    padding: 0 16px;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+span.block-label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+label.block-label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.option-row {
+    margin-right: 14px;
+    display: inline-block;
+}
+
+.error {
+    background: #ffe6e6;
+    border: 1px solid #cc0000;
+    color: #990000;
+    padding: 10px;
+    margin-bottom: 16px;
+}
+
+button {
+    padding: 10px 18px;
+    font-size: 15px;
+    cursor: pointer;
+}

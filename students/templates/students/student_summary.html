@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Summary</title>
+    <link rel="stylesheet" href="{% static 'student_summary.css' %}">
+</head>
+
+<body>
+  <h1>Student Summary</h1>
+
+  <div class="summary-box">
+    <p><strong>Student Name:</strong> {{ summary.student_name }}</p>
+    <p><strong>Student ID:</strong> {{ summary.student_id }}</p>
+    <p><strong>Major:</strong> {{ summary.major }}</p>
+    <p><strong>Class Standing:</strong> {{ summary.class_standing }}</p>
+    <p><strong>Programming Languages:</strong> {{ summary.languages }}</p>
+    <p><strong>Expected Graduation:</strong> {{ summary.grad_year }}</p>
+    <p><strong>Comments:</strong> {{ summary.comments }}</p>
+  </div>
+
+  <a href="{% url 'student_form' %}">Register another student</a>
+</body>
+</html>
